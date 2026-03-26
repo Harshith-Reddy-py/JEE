@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE 2028 Roadmap to IIT</title>
+    <style>
+        /* CSS Variables for Dark/Light Mode */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --card-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+            --accent-color: #2563eb;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f0f23;
+            --text-color: #e2e8f0;
+            --card-bg: #1e1e2e;
+            --border-color: #334155;
+            --accent-color: #3b82f6;
+            --secondary-color: #94a3b8;
+            --success-color: #34d399;
+            --warning-color: #fbbf24;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(15, 15, 35, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            background: linear-gradient(135deg, var(--accent-color), #1d4ed8);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            z-index: 1;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 1;
+            position: relative;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+        }
+
+        /* Phase Cards */
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .phase-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .phase-number {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .phase-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Accordion */
+        .accordion {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            background: var(--card-bg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        .accordion-header:hover {
+            background: color-mix(in srgb, var(--card-bg) 90%, var(--accent-color));
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+        }
+
+        .accordion-body {
+            padding: 0 2rem 2rem;
+        }
+
+        /* Syllabus Lists */
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .subject-card h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .topic-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .high-weightage {
+            background: linear-gradient(135deg, var(--success-color), #059669) !important;
+            color: white;
+        }
+
+        .high-weightage .topic-list li::before {
+            color: white;
+        }
+
+        /* Checklist */
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Planner */
+        .planner {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        .planner input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .planner button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .planner button:hover {
+            background: color-mix(in srgb, var(--accent-color) 90%, black);
+            transform: translateY(-2px);
+        }
+
+        .plan-result {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        /* Quote */
+        .quote {
+            background: linear-gradient(135deg, var(--accent-color), #1d4ed8);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .phases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚀 JEE 2028</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" data-target="home">Home</a></li>
+                <li><a class="nav-link" data-target="roadmap">Roadmap</a></li>
+                <li><a class="nav-link" data-target="main-syllabus">JEE Main</a></li>
+                <li><a class="nav-link" data-target="advanced-syllabus">JEE Advanced</a></li>
+                <li><a class="nav-link" data-target="high-weightage">High Weightage</a></li>
+                <li><a class="nav-link" data-target="strategy">Strategy</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>JEE 2028 Roadmap to IIT</h1>
+        <p>Your complete guide to crack JEE Advanced and secure a seat in top IITs like IIT Bombay. Follow this proven 5-phase strategy starting from Class 11.</p>
+        <a href="#roadmap" class="cta-button">Start Your Journey ↓</a>
+    </section>
+
+    <!-- 5 Phase Roadmap -->
+    <section id="roadmap" class="section">
+        <h2>5-Phase Roadmap</h2>
+        <div class="phases-grid">
+            <div class="phase-card">
+                <div class="phase-number">1</div>
+                <h3>🔥 Foundation Phase</h3>
+                <p><strong>Duration:</strong> Class 11 Start (12 months)</p>
+                <p><strong>Focus:</strong> NCERT basics + concept clarity</p>
+                <details>
+                    <summary style="cursor:pointer; margin-top:1rem; color:var(--accent-color)">Daily Plan & Tips →</summary>
+                    <div style="margin-top:1rem; padding:1rem; background:rgba(37,99,235,0.1); border-radius:10px;">
+                        <p><strong>Daily:</strong> 6-8 hrs (3hrs Physics, 3hrs Chemistry, 2hrs Math)</p>
+                        <p><strong>Avoid:</strong> Ignoring basics, skipping NCERT examples</p>
+                    </div>
+                </details>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">2</div>
+                <h3>⚡ Strengthening Phase</h3>
+                <p><strong>Duration:</strong> 8-10 months</p>
+                <p><strong>Focus:</strong> Problem solving + coaching modules</p>
+                <details>
+                    <summary style="cursor:pointer; margin-top:1rem; color:var(--accent-color)">Daily Plan & Tips →</summary>
+                    <div style="margin-top:1rem; padding:1rem; background:rgba(37,99,235,0.1); border-radius:10px;">
+                        <p><strong>Daily:</strong> 8-10 hrs + weekly tests</p>
+                        <p><strong>Avoid:</strong> Not revising Class 11 syllabus</p>
+                    </div>
+                </details>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">3</div>
+                <h3>🎯 Advanced Phase</h3>
+                <p><strong>Duration:</strong> 6 months</p>
+                <p><strong>Focus:</strong> JEE Advanced level problems</p>
+                <details>
+                    <summary style="cursor:pointer; margin-top:1rem; color:var(--accent-color)">Daily Plan & Tips →</summary>
+                    <div style="margin-top:1rem; padding:1rem; background:rgba(37,99,235,0.1); border-radius:10px;">
+                        <p><strong>Daily:</strong> 10-12 hrs + PYQs analysis</p>
+                        <p><strong>Avoid:</strong> Burnout, neglecting health</p>
+                    </div>
+                </details>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">4</div>
+                <h3>📊 Revision + Mock Phase</h3>
+                <p><strong>Duration:</strong> 3 months</p>
+                <p><strong>Focus:</strong> Weekly full syllabus tests</p>
+                <details>
+                    <summary style="cursor:pointer; margin-top:1rem; color:var(--accent-color)">Daily Plan & Tips →</summary>
+                    <div style="margin-top:1rem; padding:1rem; background:rgba(37,99,235,0.1); border-radius:10px;">
+                        <p><strong>Daily:</strong> 1 full mock + 6hrs analysis</p>
+                        <p><strong>Avoid:</strong> Learning new topics</p>
+                    </div>
+                </details>
+            </div>
+            <div class="phase-card">
+                <div class="phase-number">5</div>
+                <h3>🏆 Final 3 Months</h3>
+                <p><strong>Duration:</strong> Last 90 days</p>
+                <p><strong>Focus:</strong> Full revision + time-bound mocks</p>
+                <details>
+                    <summary style="cursor:pointer; margin-top:1rem; color:var(--accent-color)">Daily Plan & Tips →</summary>
+                    <div style="margin-top:1rem; padding:1rem; background:rgba(37,99,235,0.1); border-radius:10px;">
+                        <p><strong>Daily:</strong> 2 mocks/day + weak area focus</p>
+                        <p><strong>Avoid:</strong> Panic, overstudying</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div style="text-align:center; margin-top:3rem;">
+            <h3 style="color:var(--accent-color); margin-bottom:2rem;">📈 Your Progress Tracker</h3>
+            <div class="checklist">
+                <label class="checklist-item">
+                    <span class="checkbox" data-phase="1"></span>
+                    <span>Phase 1 Complete</span>
+                </label>
+                <label class="checklist-item">
+                    <span class="checkbox" data-phase="2"></span>
+                    <span>Phase 2 Complete</span>
+                </label>
+                <label class="checklist-item">
+                    <span class="checkbox" data-phase="3"></span>
+                    <span>Phase 3 Complete</span>
+                </label>
+                <label class="checklist-item">
+                    <span class="checkbox" data-phase="4"></span>
+                    <span>Phase 4 Complete</span>
+                </label>
+                <label class="checklist-item">
+                    <span class="checkbox" data-phase="5"></span>
+                    <span>IIT Dream Achieved! 🎓</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!-- JEE Main Syllabus -->
+    <section id="main-syllabus" class="section">
+        <h2>JEE Main Syllabus</h2>
+        <div class="syllabus-grid">
+            <div class="subject-card">
+                <h4>⚛️ Physics</h4>
+                <ul class="topic-list">
+                    <li>Units & Dimensions</li>
+                    <li>Kinematics</li>
+                    <li>Laws of Motion</li>
+                    <li>Work, Energy & Power</li>
+                    <li>Rotational Motion</li>
+                    <li>Gravitation</li>
+                    <li>Thermodynamics</li>
+                    <li>Oscillations & Waves</li>
+                    <li>Electrostatics</li>
+                    <li>Current Electricity</li>
+                    <li>Magnetism & EMI</li>
+                    <li>Optics</li>
+                    <li>Modern Physics</li>
+                </ul>
+            </div>
+            <div class="subject-card">
+                <h4>🧪 Chemistry</h4>
+                <div style="margin-bottom:1.5rem;">
+                    <h5 style="color:#ef4444; margin-bottom:0.5rem;">Physical Chemistry</h5>
+                    <ul class="topic-list">
+                        <li>Mole Concept</li>
+                        <li>Atomic Structure</li>
+                        <li>Thermodynamics</li>
+                        <li>Chemical Equilibrium</li>
+                        <li>Ionic Equilibrium</li>
+                        <li>Electrochemistry</li>
+                        <li>Chemical Kinetics</li>
+                    </ul>
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <h5 style="color:#10b981; margin-bottom:0.5rem;">Organic Chemistry</h5>
+                    <ul class="topic-list">
+                        <li>General Organic Chemistry (GOC)</li>
+                        <li>Hydrocarbons</li>
+                        <li>Haloalkanes & Haloarenes</li>
+                        <li>Alcohols, Phenols, Ethers</li>
+                        <li>Aldehydes & Ketones</li>
+                        <li>Carboxylic Acids</li>
+                        <li>Amines</li>
+                        <li>Biomolecules</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color:#8b5cf6; margin-bottom:0.5rem;">Inorganic Chemistry</h5>
+                    <ul class="topic-list">
+                        <li>Periodic Table</li>
+                        <li>Chemical Bonding</li>
+                        <li>Coordination Compounds</li>
+                        <li>d & f Block</li>
+                        <li>p Block</li>
+                        <li>Metallurgy</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="subject-card">
+                <h4>📐 Mathematics</h4>
+                <ul class="topic-list">
+                    <li>Sets & Relations</li>
+                    <li>Functions</li>
+                    <li>Limits & Continuity</li>
+                    <li>Differentiation</li>
+                    <li>Integration</li>
+                    <li>Differential Equations</li>
+                    <li>Matrices & Determinants</li>
+                    <li>Complex Numbers</li>
+                    <li>Probability</li>
+                    <li>Statistics</li>
+                    <li>Trigonometry</li>
+                    <li>Straight Lines</li>
+                    <li>Circles</li>
+                    <li>Conic Sections</li>
+                    <li>Vectors</li>
+                    <li>3D Geometry</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- JEE Advanced Syllabus -->
+    <section id="advanced-syllabus" class="section">
+        <h2>JEE Advanced Syllabus</h2>
+        <p style="text-align:center; max-width:800px; margin:0 auto 3rem; font-size:1.1rem; color:var(--secondary-color);">
+            More conceptual & deeper understanding required
+        </p>
+        <div class="syllabus-grid">
+            <div class="subject-card">
+                <h4>⚛️ Physics (Advanced)</h4>
+                <ul class="topic-list">
+                    <li>Mechanics (advanced concepts)</li>
+                    <li>Electricity & Magnetism</li>
+                    <li>Optics (wave & ray)</li>
+                    <li>Modern Physics</li>
+                    <li>Heat & Thermodynamics</li>
+                </ul>
+            </div>
+            <div class="subject-card">
+                <h4>🧪 Chemistry (Advanced)</h4>
+                <div style="margin-bottom:1.5rem;">
+                    <h5 style="color:#ef4444;">Physical</h5>
+                    <ul class="topic-list">
+                        <li>Advanced Thermodynamics</li>
+                        <li>Electrochemistry</li>
+                        <li>Kinetics</li>
+                    </ul>
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <h5 style="color:#10b981;">Organic</h5>
+                    <ul class="topic-list">
+                        <li>Reaction Mechanisms</li>
+                        <li>Named Reactions</li>
+                        <li>Isomerism</li>
+                        <li>Advanced Organic Problems</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color:#8b5cf6;">Inorganic</h5>
+                    <ul class="topic-list">
+                        <li>Chemical Bonding (deep)</li>
+                        <li>Coordination Compounds (advanced)</li>
+                        <li>p-Block (depth)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="subject-card">
+                <h4>📐 Mathematics (Advanced)</h4>
+                <ul class="topic-list">
+                    <li>Advanced Calculus</li>
+                    <li>Algebra</li>
+                    <li>Coordinate Geometry</li>
+                    <li>Probability (advanced)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- High Weightage Topics -->
+    <section id="high-weightage" class="section">
+        <h2>High Weightage Topics</h2>
+        <p style="text-align:center; max-width:800px; margin:0 auto 3rem; font-size:1.1rem; color:var(--warning-color); font-weight:600;">
+            Master these topics first - they make 60-70% of the paper!
+        </p>
+        <div class="syllabus-grid">
+            <div class="subject-card high-weightage">
+                <h4>⚛️ Physics</h4>
+                <ul class="topic-list">
+                    <li><strong>Mechanics (VERY HIGH)</strong></li>
+                    <li>Current Electricity</li>
+                    <li>Magnetism</li>
+                    <li>Modern Physics</li>
+                    <li>Optics</li>
+                </ul>
+            </div>
+            <div class="subject-card high-weightage">
+                <h4>🧪 Chemistry</h4>
+                <div>
+                    <h5 style="color:#fef3c7;">Physical:</h5>
+                    <ul class="topic-list">
+                        <li>Mole Concept</li>
+                        <li>Thermodynamics</li>
+                        <li>Electrochemistry</li>
+                    </ul>
+                </div>
+                <div style="margin-top:1rem;">
+                    <h5 style="color:#fef3c7;">Organic:</h5>
+                    <ul class="topic-list">
+                        <li><strong>GOC (VERY IMPORTANT)</strong></li>
+                        <li>Hydrocarbons</li>
+                        <li>Carbonyl Compounds</li>
+                        <li>Amines</li>
+                    </ul>
+                </div>
+                <div style="margin-top:1rem;">
+                    <h5 style="color:#fef3c7;">Inorganic:</h5>
+                    <ul class="topic-list">
+                        <li><strong>Chemical Bonding (VERY HIGH)</strong></li>
+                        <li>Coordination Compounds</li>
+                        <li>p-Block</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="subject-card high-weightage">
+                <h4>📐 Mathematics</h4>
+                <ul class="topic-list">
+                    <li><strong>Calculus (VERY HIGH)</strong></li>
+                    <li>Algebra</li>
+                    <li>Coordinate Geometry</li>
+                    <li>Vectors & 3D</li>
+                    <li>Probability</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Strategy -->
+    <section id="strategy" class="section">
+        <h2>Study Strategy</h2>
+        
+        <!-- Daily Planner -->
+        <div class="planner">
+            <h3>📅 Daily Study Planner</h3>
+            <input type="number" id="studyHours" placeholder="Enter daily study hours (6-12)" min="6" max="12">
+            <button onclick="generatePlan()">Generate Plan</button>
+            <div id="planResult" class="plan-result"></div>
+        </div>
+
+        <!-- Motivational Quote -->
+        <div class="quote">
+            <button onclick="newQuote()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer; margin-bottom:1rem;">✨ New Quote</button>
+            <blockquote id="dailyQuote">"The journey of a thousand miles begins with one step." – Lao Tzu</blockquote>
+        </div>
+
+        <!-- Book Recommendations -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin-top:3rem;">
+            <div class="subject-card">
+                <h4>📚 Must-Have Books</h4>
+                <ul class="topic-list">
+                    <li><strong>NCERT</strong> (All subjects)</li>
+                    <li><strong>Physics:</strong> H.C. Verma</li>
+                    <li><strong>Chemistry:</strong> O.P. Tandon / M.C Chauhan </li>
+                    <li><strong>Math:</strong> Cengage/Arihant</li>
+                </ul>
+            </div>
+            <div class="subject-card">
+                <h4>⏰ Time Management</h4>
+                <ul class="topic-list">
+                    <li>80/20 Rule: Focus on high-weightage first</li>
+                    <li>Pomodoro: 50min study + 10min break</li>
+                    <li>Weekly revision is non-negotiable</li>
+                    <li>Sleep 7hrs minimum</li>
+                </ul>
+            </div>
+            <div class="subject-card">
+                <h4>📝 Revision Strategy</h4>
+                <ul class="topic-list">
+                    <li>Daily: 1hr previous day revision</li>
+                    <li>Weekly: Full syllabus test</li>
+                    <li>Monthly: 3 full mocks + analysis</li>
+                    <li>Error notebook mandatory</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Checklist functionality
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', () => {
+                checkbox.classList.toggle('checked');
+                localStorage.setItem(`phase_${checkbox.dataset.phase}`, checkbox.classList.contains('checked'));
+            });
+        });
+
+        // Load checklist state
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            const saved = localStorage.getItem(`phase_${checkbox.dataset.phase}`);
+            if (saved === 'true') {
+                checkbox.classList.add('checked');
+            }
+        });
+
+        // Daily Study Planner
+        function generatePlan() {
+            const hours = parseInt(document.getElementById('studyHours').value);
+            const result = document.getElementById('planResult');
+            
+            if (!hours || hours < 6 || hours > 12) {
+                result.innerHTML = '<p style="color:var(--warning-color);">Please enter 6-12 hours</p>';
+                return;
+            }
+
+            const physics = Math.floor(hours * 0.35);
+            const chemistry = Math.floor(hours * 0.30);
+            const math = Math.floor(hours * 0.25);
+            const revision = hours - (physics + chemistry + math);
+
+            result.innerHTML = `
+                <h4>📋 Today's Plan (${hours}hrs):</h4>
+                <div style="background:rgba(16,185,129,0.2); padding:1rem; border-radius:10px; margin:1rem 0;">
+                    <p><strong>Physics:</strong> ${physics}hrs (High weightage first)</p>
+                    <p><strong>Chemistry:</strong> ${chemistry}hrs (GOC + Named Reactions)</p>
+                    <p><strong>Math:</strong> ${math}hrs (Calculus + Algebra)</p>
+                    <p><strong>Revision:</strong> ${revision}hrs (Error notebook + PYQs)</p>
+                </div>
+                <p><em>💡 Pro Tip: Take 5min break every 50min</em></p>
+            `;
+        }
+
+        // Motivational Quotes
+        const quotes = [
+            "The journey of a thousand miles begins with one step. – Lao Tzu",
+            "Success is the sum of small efforts repeated day in and day out. – Robert Collier",
+            "Your limitation is only your imagination.",
+            "Dream big, work hard, stay focused!",
+            "Every champion was once a beginner who refused to quit.",
+            "The pain you feel today will be the strength you feel tomorrow.",
+            "Push yourself because no one else is going to do it for you.",
+            "Great things never come from comfort zones.",
+            "Discipline is choosing between what you want now and what you want most.",
+            "IIT is not a destination, it's a journey of transformation."
+        ];
+
+        function newQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('dailyQuote').textContent = randomQuote;
+        }
+
+        // Auto-generate plan on enter
+        document.getElementById('studyHours').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                generatePlan();
+            }
+        });
+    </script>
+</body>
+</html>
